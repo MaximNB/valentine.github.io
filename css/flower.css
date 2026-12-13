@@ -11,7 +11,9 @@ body {
 main { width: 100%; text-align: center; padding: 16px 0; }
 h1 {
   margin: 0 0 2vh;
-  font: italic bold min(12vw,9vh,84px)/1.14 Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: min(12vw,9vh,84px);
+  line-height: 1.14;
   letter-spacing: -.035em;
 }
 svg {
@@ -21,6 +23,7 @@ svg {
   margin: auto;
   overflow: visible;
 }
+.ripple { fill: none; stroke: white; stroke-width: 1.8; }
 .bloom {
   animation: open 1.5s cubic-bezier(.19,.8,.24,1.12) both;
 }

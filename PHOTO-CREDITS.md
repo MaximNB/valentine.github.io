@@ -27,3 +27,6 @@
 - [Салат](https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-EvoIiaIVRzU) — @foodfaithfit (greek-salad.jpg)
 - [Стейк](https://unsplash.com/photos/a-perfectly-cooked-steak-with-fries-and-salad-d5EjL94rhZ0) — @meatcooker (grilled-steak.jpg)
 - [Суши](https://unsplash.com/photos/salmon-sushi-rolls-on-plate--1GEAA8q3wk) — @viniciusbenedit (sushi-rolls.jpg)
+- [Рамен](https://unsplash.com/photos/round-white-bowl-with-ramen-and-egg-rAyCBQTH7ws) — @mab_studio (ramen.jpg)
+- [Грузинская кухня](https://unsplash.com/photos/khachapuri-with-egg-and-butter-on-white-paper-mCoF2SriSNY) — @hariskhan488 (georgian.jpg)
+- [Удиви меня](https://unsplash.com/photos/brown-gift-box-with-pink-ribbon-f94JPVrDbnY) — @jessbaileydesigns (surprise.jpg)

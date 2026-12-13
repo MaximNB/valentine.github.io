@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>До встречи!</title>
+  <link rel="stylesheet" href="css/typography.css">
   <link rel="stylesheet" href="css/flower.css">
 </head>
 <body>
@@ -140,19 +141,21 @@
     <use href="#leaf-shape" transform="translate(206 187) rotate(-14)"/>
     <use href="#leaf-shape" transform="translate(312 171) rotate(42)"/>
     <g transform="translate(253 117) rotate(-9) scale(1.1)">
-      <g class="bloom"><use href="#pink-bloom"/></g>
+      <g class="bloom" data-flower="top"><use href="#pink-bloom"/></g>
     </g>
     <g transform="translate(139 214) rotate(-20) scale(.91)">
-      <g class="bloom left"><use href="#purple-bloom"/></g>
+      <g class="bloom left" data-flower="left"><use href="#purple-bloom"/></g>
     </g>
     <g transform="translate(380 197) rotate(12) scale(.96)">
-      <g class="bloom right"><use href="#purple-bloom"/></g>
+      <g class="bloom right" data-flower="right"><use href="#purple-bloom"/></g>
     </g>
     <g transform="translate(261 231) rotate(18) scale(.76)">
-      <g class="bloom front"><use href="#pink-bloom"/></g>
+      <g class="bloom front" data-flower="front"><use href="#pink-bloom"/></g>
     </g>
     <path d="M190 336 C226 390 157 414 181 491 Q191 537 260 527 Q330 537 339 491 C363 414 294 390 330 336Z" fill="url(#glass)" stroke="#cf9ebf" stroke-width="3"/>
-    <path d="M190 423 Q260 436 330 423 C369 498 314 528 260 522 C206 528 151 498 190 423" fill="#bc9de4" opacity=".38"/>
+    <path d="M180 462 Q260 470 340 462 C347 509 305 528 260 522 C215 528 173 509 180 462" fill="#bc9de4" opacity=".38"/>
+    <ellipse cx="260" cy="463" rx="80" ry="12" fill="#b29ee4" opacity=".32" stroke="#fff" stroke-width="2"/>
+    <g id="water"></g>
     <path d="M200 437 Q181 491 226 506 M194 337 H326" stroke="#fff" stroke-linecap="round" stroke-width="9" fill="none" opacity=".87"/>
     <rect x="186" y="330" width="148" height="15" rx="7" fill="url(#glass)" stroke="#d4a4c3" stroke-width="2"/>
     <g fill="url(#ribbon)" stroke="#c83269" stroke-width="1.5">
@@ -164,5 +167,6 @@
     </g>
     </svg>
   </main>
+  <script src="petals.js"></script>
 </body>
 </html>

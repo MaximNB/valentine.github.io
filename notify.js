@@ -30,7 +30,7 @@
       if (info.preview) {
         const note = document.createElement("small");
         note.textContent = "Предпросмотр · без отправки в Telegram";
-        note.style.cssText = "display:block;text-align:center;font:12px/1.5 Arial;color:#86545a;margin:12px auto";
+        note.style.cssText = "display:block;text-align:center;font-size:12px;line-height:1.5;color:#86545a;margin:12px auto";
         (button.closest("footer") || document.body).append(note);
       }
     }).catch(() => {});
