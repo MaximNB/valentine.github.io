@@ -36,3 +36,7 @@
 
 - [Театр](https://unsplash.com/photos/red-curtain-stage-m3th3rIQ9-w) — @nooooodles (theatre.jpg)
 - [Слепить снеговика](https://unsplash.com/photos/snowman-with-red-and-white-hat-92yiS-nmXU8) — @myriamzilles (snowman.jpg)
+
+## Piggy Cafe
+
+- [@piggycafe.kiev](https://www.instagram.com/piggycafe.kiev/) — фото мини-пигов из [статьи KyivTime](https://kyivtime.co.ua/u-kyievi-vidkryly-kav-iarniu-z-minipihamy-de-same-foto-video/) (piggy-cafe.jpg).
