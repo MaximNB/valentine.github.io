@@ -20,7 +20,8 @@
 ## Меню
 
 - [Бургеры](https://unsplash.com/photos/burger-with-lettuce-and-tomatoes-sc5sTPMrVfk) — @amir_v_ali (cheeseburger.jpg)
-- [Горячие собачки](https://unsplash.com/photos/hot-dog-with-ketchup-and-mustard-in-bun-DNDc3ZnK02o) — @phcostilla (hot-dog.jpg)
+- Горячие собачки — такса из исходной версии сайта (dog.jpeg).
+- [Предыдущее фото хот-дога](https://unsplash.com/photos/hot-dog-with-ketchup-and-mustard-in-bun-DNDc3ZnK02o) — @phcostilla (hot-dog.jpg)
 - [Корейская еда](https://unsplash.com/photos/cooked-food-on-white-ceramic-bowls-diDja86YL_M) — @vickyng (bibimbap.jpg)
 - [Паста](https://unsplash.com/photos/spaghetti-on-white-ceramic-plate-sA3wymYqyaI) — @homescreenify (spaghetti.jpg)
 - [Пицца](https://unsplash.com/photos/pizza-with-green-leaves-and-red-sauce-XtLPfib7OuM) — @amir_v_ali (neapolitan-pizza.jpg)
