@@ -31,3 +31,8 @@
 - [Рамен](https://unsplash.com/photos/round-white-bowl-with-ramen-and-egg-rAyCBQTH7ws) — @mab_studio (ramen.jpg)
 - [Грузинская кухня](https://unsplash.com/photos/khachapuri-with-egg-and-butter-on-white-paper-mCoF2SriSNY) — @hariskhan488 (georgian.jpg)
 - [Удиви меня](https://unsplash.com/photos/brown-gift-box-with-pink-ribbon-f94JPVrDbnY) — @jessbaileydesigns (surprise.jpg)
+
+## Театр и зимняя прогулка
+
+- [Театр](https://unsplash.com/photos/red-curtain-stage-m3th3rIQ9-w) — @nooooodles (theatre.jpg)
+- [Слепить снеговика](https://unsplash.com/photos/snowman-with-red-and-white-hat-92yiS-nmXU8) — @myriamzilles (snowman.jpg)
