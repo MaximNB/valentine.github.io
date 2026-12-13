@@ -21,36 +21,12 @@
       </div>
 
       <div style="margin-top: 20px;">
-        <button class="button" type="submit">
+        <button class="button" type="submit" data-event="date" data-next="food.html">
           Подтвердить
         </button>
       </div>
     </form>
 
-    <script>
-      const TELEGRAM_BOT_TOKEN = "8917687742:AAE1GlmGH_Y_jD7fnQSrFOaMBVC5AsQzdwE";
-      const TELEGRAM_CHAT_ID = "393863552";
-
-      document.getElementById("dateForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        
-        const selectedDate = document.getElementById("dateInput").value || "Не выбрано";
-        const selectedTime = document.getElementById("timeInput").value || "Не выбрано";
-        
-        const messageText = `📅 **[Шаг 1] Выбраны дата и время:**\n📆 **Дата:** ${selectedDate}\n⏰ **Время:** ${selectedTime}`;
-
-        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: messageText,
-            parse_mode: "Markdown"
-          })
-        }).finally(() => {
-          window.location.href = "food.html";
-        });
-      });
-    </script>
+    <script src="/notify.js"></script>
   </body>
 </html>

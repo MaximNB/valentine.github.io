@@ -32,37 +32,10 @@
       </div>
     </div>
 
-    <button class="button" id="dessertBtn">
+    <button class="button" id="dessertBtn" data-event="dessert" data-next="lastpage.html">
       Продолжаем UWU
     </button>
 
-    <script>
-      const TELEGRAM_BOT_TOKEN = "8917687742:AAE1GlmGH_Y_jD7fnQSrFOaMBVC5AsQzdwE";
-      const TELEGRAM_CHAT_ID = "393863552";
-
-      document.getElementById("dessertBtn").addEventListener("click", function () {
-        const checkedDesserts = Array.from(document.querySelectorAll('input[name="dessert"]:checked'))
-          .map(cb => cb.parentNode.textContent.trim());
-
-        let messageText = `🍰 **[Шаг 3] Выбраны десерты:**\n`;
-        if (checkedDesserts.length > 0) {
-          messageText += checkedDesserts.map(d => `- ${d}`).join("\n");
-        } else {
-          messageText += "Ничего не выбрано";
-        }
-
-        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: messageText,
-            parse_mode: "Markdown"
-          })
-        }).finally(() => {
-          window.location.href = "lastpage.html";
-        });
-      });
-    </script>
+    <script src="/notify.js"></script>
   </body>
 </html>
