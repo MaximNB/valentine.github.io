@@ -1,77 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Activities</title>
-    <link rel="stylesheet" href="css/activities.css" />
-  </head>
-  <body>
-    <div id="activityquestion"><b>What are we doing after?</b></div>
-    <div class="activities-selection">
-      <div class="activity-item">
-        <img src="activities/aquarium.jpeg" alt="aquarium" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="aquarium"
-          />aquarium</label
-        >
-      </div>
-      <div class="activity-item">
-        <img src="activities/arcade.jpeg" alt="arcade" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="arcade"
-          />arcade</label
-        >
-      </div>
-      <div class="activity-item">
-        <img src="activities/cinema.jpeg" alt="cinema" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="cinema"
-          />cinema</label
-        >
-      </div>
-      <div class="activity-item">
-        <img src="activities/keramika.jpeg" alt="ceramics" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="ceramics"
-          />ceramics</label
-        >
-      </div>
-      <div class="activity-item">
-        <img src="activities/kunsthalle.jpeg" alt="kunsthalle" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="kunsthalle"
-          />exhibition</label
-        >
-      </div>
-      <div class="activity-item">
-        <img src="activities/park.jpeg" alt="park.jpeg" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="park.jpeg"
-          />park</label
-        >
-      </div>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чем займёмся?</title>
+  <link rel="stylesheet" href="css/plans.css">
+</head>
+<body class="activities">
+  <main>
+    <header>
+      <div class="heart" aria-hidden="true">♥</div>
+      <h1>Чем займёмся?</h1>
+      <p>Отметь всё, что хочется попробовать вместе.</p>
+    </header>
+    <div class="options">
+      <label class="option">
+        <img src="activities/clay.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="clay"><span>Пластилиновое свидание</span></span>
+        <span class="detail">Выберем картинки животных и сказочных тварей и слепим их из пластилина.</span>
+      </label>
+      <label class="option">
+        <img src="activities/kart.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="kart"><span>Картинг</span></span>
+        <span class="detail">Устроим заезд на двоих. Проигравший угощает кофе?</span>
+      </label>
+      <label class="option">
+        <img src="activities/billiards.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="billiards"><span>Бильярд</span></span>
+        <span class="detail">Сыграем пару партий. Научишь меня своему коронному удару?</span>
+      </label>
+      <label class="option">
+        <img src="activities/bowling.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="bowling"><span>Боулинг</span></span>
+        <span class="detail">Выберем самые яркие шары и выбьем первый страйк.</span>
+      </label>
+      <label class="option">
+        <img src="activities/pottery.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="pottery"><span>Гончарная мастерская</span></span>
+        <span class="detail">Слепим друг другу по кружке. Кривые тоже считаются!</span>
+      </label>
+      <label class="option">
+        <img src="activities/cinema.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="cinema"><span>Кино</span></span>
+        <span class="detail">С тебя фильм, с меня попкорн и места на последнем ряду.</span>
+      </label>
+      <label class="option">
+        <img src="activities/rink.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="rink"><span>Каток</span></span>
+        <span class="detail">Будем держаться за руки. Конечно же, для равновесия.</span>
+      </label>
+      <label class="option">
+        <img src="activities/dark.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="dark"><span>Третя після опівночі</span></span>
+        <span class="detail">В музее в темноте будем узнавать мир на ощупь и по звукам.</span>
+      </label>
+      <label class="option">
+        <img src="activities/jellyfish.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="jellyfish"><span>Музей медуз</span></span>
+        <span class="detail">Понаблюдаем, как медузы танцуют в цветном свете.</span>
+      </label>
+      <label class="option">
+        <img src="activities/science.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="science"><span>Экспериментариум</span></span>
+        <span class="detail">Потрогаем экспонаты и устроим пару научных опытов.</span>
+      </label>
+      <label class="option">
+        <img src="activities/pinchuk.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="pinchuk"><span>PinchukArtCentre</span></span>
+        <span class="detail">Выберем по одной работе и попробуем угадать выбор друг друга.</span>
+      </label>
+      <label class="option">
+        <img src="activities/m17.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="activities" value="m17"><span>Выставка в M17</span></span>
+        <span class="detail">Посмотрим современное искусство и придумаем свои названия работам.</span>
+      </label>
     </div>
-    <button class="button" onclick="location.href='lastpage.html'">
-      Last page
-    </button>
-  </body>
+    <footer>
+      <button type="button" disabled data-event="activities" data-next="lastpage.html">Готово<span id="count" aria-live="polite"></span> <span aria-hidden="true">♥</span></button>
+    </footer>
+  </main>
+  <script src="notify.js"></script>
+</body>
 </html>

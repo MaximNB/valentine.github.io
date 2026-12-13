@@ -1,0 +1,18 @@
+# Фотографии для свидания
+
+Иллюстрации к идеям для свидания. Фотографии не обязательно сделаны в указанных местах. Источник — [Unsplash](https://unsplash.com/license).
+
+- [Пластилиновое свидание](https://unsplash.com/photos/a-small-figurine-on-a-pile-of-rocks-htM_RPa_Oes) — @aedrian (clay.jpg)
+- [Картинг](https://unsplash.com/photos/man-riding-on-go-kart-ZumfgZ2qJwc) — @hq1 (kart.jpg)
+- [Бильярд](https://unsplash.com/photos/billiard-balls-racked-on-a-green-felt-table-W6TLZs7eFII) — @hypernature (billiards.jpg)
+- [Боулинг](https://unsplash.com/photos/a-red-bowling-ball-crashing-into-the-pins-dnTZAN25vjA) — @blendarchive (bowling.jpg)
+- [Гончарная мастерская](https://unsplash.com/photos/person-making-clay-pot-on-white-round-plate-pSo0u53FF10) — @earl_plannerzone (pottery.jpg)
+- [Кино](https://unsplash.com/photos/projector-light-beams-illuminate-an-empty-cinema-auditorium-L70rE9UChmI) — @iamrafimohammed (cinema.jpg)
+- [Каток](https://unsplash.com/photos/people-ice-skating-on-an-outdoor-rink-X-uLpo11iO4) — @jimluo (rink.jpg)
+- [Третя після опівночі](https://unsplash.com/photos/two-silhouetted-people-walk-toward-the-light-vKwUM2sxW80) — @berabulut (dark.jpg)
+- [Музей медуз](https://unsplash.com/photos/glowing-blue-jellyfish-with-orange-bell-i8QdtA3dcNc) — @niklasvako (jellyfish.jpg)
+- [Экспериментариум](https://unsplash.com/photos/a-colorful-brain-with-many-small-bumps-16IN3v0V12M) — @stbuccia (science.jpg)
+- [PinchukArtCentre](https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-painting-JNTSoyb_bbw) — @yessijes (pinchuk.jpg)
+- [Выставка в M17](https://unsplash.com/photos/red-blue-and-yellow-abstract-painting--MCrF6hnojU) — @jenestephaniuk (m17.jpg)
+- [Вкусно поесть](https://unsplash.com/photos/people-clinking-wine-glasses-at-dinner-DmO662qvWO8) — @davey_gravy (dinner.jpg)
+- [Попробовать что-то новое](https://unsplash.com/photos/landscape-photography-of-london-eye-DysyAMEVa78) — @maxvdo (explore.jpg)

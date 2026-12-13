@@ -1,0 +1,155 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: #60283a;
+  background: radial-gradient(ellipse at top, #fffaf1, transparent 68%), #fff3e4;
+  text-align: center;
+  font: 16px/1.45 system-ui, sans-serif;
+  --rose: #bf3456;
+}
+main { max-width: 1150px; padding: 34px 24px 18px; margin: auto; }
+header { margin: 0 auto 34px; }
+.heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e4556f;
+  font: 26px/1 Georgia, serif;
+}
+.heart::before, .heart::after {
+  content: "";
+  width: 62px;
+  height: 1px;
+  background: #edabb0;
+}
+h1 {
+  font: bold clamp(34px,5vw,58px)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 12px auto;
+}
+p { color: #83545a; margin: 0; text-wrap: balance; }
+.options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 32px 16px;
+}
+.option { cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.option img {
+  display: block;
+  width: min(83%, 182px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 5px;
+  border: 2px solid #f4a6a4;
+  border-radius: 50%;
+  background: #fffaf4;
+  box-shadow: 0 7px 15px #a04b3512;
+  transition: transform .18s, box-shadow .18s;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.19;
+}
+.detail {
+  max-width: 242px;
+  margin-top: 7px;
+  color: #845558;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+input[type=checkbox] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid #ca7179;
+  border-radius: 6px;
+  margin: 0;
+  background: #fffcf7;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+input:checked { background: var(--rose); border-color: var(--rose); }
+input:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.option:has(:checked) img { border-color: var(--rose); box-shadow: 0 0 0 5px #fbd8d6; }
+.option:has(:checked) .name { color: var(--rose); }
+:focus-visible { outline: 3px solid #903663; outline-offset: 4px; }
+footer { padding-top: 32px; }
+button {
+  cursor: pointer;
+  border: none;
+  background: var(--rose);
+  color: white;
+  font: 700 18px/1.2 system-ui;
+  min-width: 188px;
+  padding: 15px 30px;
+  border-radius: 40px;
+  box-shadow: 0 5px 0 #912544;
+}
+button:disabled { background: #f4d6d1; color: #875561; box-shadow: 0 4px 0 #e9bcb8; cursor: default; }
+button:enabled:active { transform: translateY(3px); box-shadow: none; }
+button span:last-child { margin-left: 7px; }
+@media (hover: hover) {
+  .option:hover img { transform: translateY(-4px); border-color: var(--rose); }
+  button:enabled:hover { background: #a72549; }
+}
+.plan, .date { display: flex; }
+.plan main, .date main { width: 100%; }
+.plan .options { max-width: 760px; margin: auto; grid-template-columns: 1fr 1fr; }
+.plan .option img { width: min(90%,278px); padding: 7px; }
+.plan .name { font-size: 20px; margin-top: 20px; }
+.plan footer { padding-top: 44px; }
+.date h1 { max-width: 740px; }
+#dateForm { max-width: 340px; margin: auto; }
+#dateForm label { display: block; text-align: left; font-weight: 600; margin-top: 16px; }
+#dateForm input {
+  margin-top: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  border: 2px solid #e8a5a7;
+  border-radius: 14px;
+  padding: 10px;
+  font: 18px system-ui;
+  background: #fffdf9;
+  color: inherit;
+}
+@media (max-width: 1000px) {
+  .activities .options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  main { padding: 22px 12px 12px; }
+  .options, .activities .options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 12px; }
+  header { margin-bottom: 25px; }
+  .name, .plan .name { font-size: clamp(14px,3.8vw,17px); margin-top: 11px; gap: 5px; }
+  .name span { overflow-wrap: anywhere; }
+  .detail { font-size: 13px; line-height: 1.35; }
+  .option img { width: min(92%,165px); padding: 4px; }
+  .plan .name { align-items: flex-start; }
+  .plan .option img { padding: 4px; }
+  .plan .option:last-child .name span { max-width: 15ch; }
+  p { font-size: 15px; }
+}
+@media (max-width: 370px) {
+  .name, .plan .name { flex-direction: column; align-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .option img { transition: none; } }

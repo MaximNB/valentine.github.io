@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что бы ты хотела сделать?</title>
+  <link rel="stylesheet" href="css/plans.css">
+</head>
+<body class="plan">
+  <main>
+    <header>
+      <div class="heart" aria-hidden="true">♥</div>
+      <h1>Что бы ты хотела сделать?</h1>
+      <p>Можно выбрать что-то одно или сразу оба варианта.</p>
+    </header>
+    <div class="options">
+      <label class="option">
+        <img src="activities/dinner.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="plan" value="food"><span>Вкусно поесть</span></span>
+      </label>
+      <label class="option">
+        <img src="activities/explore.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="plan" value="activities"><span>Попробовать что-то новое</span></span>
+      </label>
+    </div>
+    <footer>
+      <button type="button" disabled data-event="plan" data-next="food.html">Дальше <span aria-hidden="true">→</span></button>
+    </footer>
+  </main>
+  <script src="notify.js"></script>
+</body>
+</html>

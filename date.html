@@ -1,32 +1,27 @@
-<!DOCTYPE html>
-<html lang="rus">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Дата и Время</title>
-    <link rel="stylesheet" href="css/date.css" />
-  </head>
-  <body>
-    <h1 title="choose a date">Настя, когда ты будешь свободна?</h1>
-    
-    <form class="form-group" id="dateForm">
-      <label>1. Выбери дату:</label>
-      <div>
-        <input type="date" id="dateInput" required />
-      </div>
-
-      <label style="margin-top: 15px; display: block;">2. Выбери время:</label>
-      <div>
-        <input type="time" id="timeInput" required />
-      </div>
-
-      <div style="margin-top: 20px;">
-        <button class="button" type="submit" data-event="date" data-next="food.html">
-          Подтвердить
-        </button>
-      </div>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настя, когда ты будешь свободна?</title>
+  <link rel="stylesheet" href="css/plans.css">
+</head>
+<body class="date">
+  <main>
+    <header>
+      <div class="heart" aria-hidden="true">♥</div>
+      <h1>Настя, когда ты будешь свободна?</h1>
+      <p>Выбирай любой день начиная с завтрашнего. Время по Киеву.</p>
+    </header>
+    <form id="dateForm">
+      <label>Дата<input type="date" id="dateInput" required></label>
+      <label>Время<input type="time" id="timeInput" required></label>
+    <footer>
+      <button type="submit" data-event="date" data-next="plan.html">Дальше <span aria-hidden="true">→</span></button>
+    </footer>
     </form>
-
-    <script src="/notify.js"></script>
-  </body>
+  </main>
+  <script src="kyiv-date.js"></script>
+  <script src="notify.js"></script>
+</body>
 </html>
