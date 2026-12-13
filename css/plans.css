@@ -162,3 +162,26 @@ button span:last-child { margin-left: 7px; }
   .food .option, .activities .option { width: calc((100% - 12px) / 2); }
   .plan .name span { text-wrap: balance; }
 }
+
+.review { display: flex; }
+.review main { width: 100%; max-width: 580px; padding-block: 30px; }
+.review header { margin-bottom: 24px; }
+.review header p { max-width: 34ch; margin: auto; }
+#summary {
+  margin: 0;
+  padding: 2px clamp(14px, 4vw, 26px);
+  background: #fffdf8;
+  border: 1px solid #efc8be;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px #9a44200a;
+  text-align: left;
+}
+#summary div { position: relative; padding: 16px 0; }
+#summary div + div { border-top: 1px solid #f5ded6; }
+#summary dt { color: #875561; padding-right: 90px; font-size: 16px; }
+#summary dd { margin: 4px 0 0; font-size: clamp(17px, 4.3vw, 20px); font-weight: bold; line-height: 1.32; text-wrap: pretty; }
+#summary a, .back { color: #aa294b; font-weight: normal; font-size: 16px; text-underline-offset: 3px; }
+#summary a { position: absolute; right: 0; top: 5px; padding: 11px 0 11px 10px; }
+#status { margin: 18px auto 0; max-width: 40ch; }
+.back { display: block; width: fit-content; margin: 12px auto 0; padding: 10px 16px; }
+.review.busy a { pointer-events: none; opacity: .55; }

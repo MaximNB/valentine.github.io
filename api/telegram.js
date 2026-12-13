@@ -1,57 +1,31 @@
-// Vercel Node function. The browser sends only a typed event, never a recipient or message.
 const firstDateInKyiv = require("../kyiv-date.js");
-const titles = {
-  plan: "💌 Планы на свидание:",
-  activities: "🎡 Чем займёмся:",
-  food: "🍕 Выбрана еда:",
-  dessert: "🍰 Выбраны десерты:"
-};
-const menu = {
-  plan: new Map([["food", "Вкусно поесть"], ["activities", "Попробовать что-то новое"]]),
-  activities: new Map([
-    ["clay", "Пластилиновое свидание"],
-    ["kart", "Картинг"],
-    ["billiards", "Бильярд"],
-    ["bowling", "Боулинг"],
-    ["pottery", "Гончарная мастерская"],
-    ["theatre", "Театр"],
-    ["cinema", "Кино"],
-    ["snowman", "Слепить снеговика"],
-    ["rink", "Каток"],
-    ["dark", "Третя після опівночі"],
-    ["jellyfish", "Музей медуз"],
-    ["science", "Экспериментариум"],
-    ["pinchuk", "PinchukArtCentre"],
-    ["m17", "Выставка в M17"]
-  ]),
-  food: new Map(["Бургеры", "Горячие собачки", "Корейская еда", "Паста",
-    "Пицца", "Салат", "Стейк", "Суши", "Рамен", "Грузинская кухня", "Piggy Cafe", "Удиви меня"].map(name => [name, name])),
-  dessert: new Map([
-    ["boba", "Чай с козьими какашками"], ["churro", "Чуррос"],
-    ["che", "Какой-то чай"], ["mochi", "Мочи"], ["randombun", "Твой вариант"]
-  ])
-};
+const menu = require("../menu.js");
 
 function messageFor(data) {
-  if (!data || typeof data !== "object" || Array.isArray(data)) return;
-  const { event, date, time, items } = data;
-  const count = Object.keys(data).length;
-  if (event === "yes" && count === 1) return "❤️ Свидание подтверждено! ❤️";
-  if (event === "date" && count === 3) {
-    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        typeof time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return;
-    const instant = new Date(date + "T00:00:00Z");
-    if (!Number.isFinite(+instant) || instant.toISOString().slice(0, 10) !== date || date < firstDateInKyiv()) return;
-    return "📅 Выбраны дата и время:\n📆 Дата: " + date + "\n⏰ Время: " + time;
+  if (!data || data.event !== "confirm" || Object.keys(data).length !== 7) return;
+  const { id, date, time, plan, food, activities } = data;
+  if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return;
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      typeof time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return;
+  const instant = new Date(date + "T00:00:00Z");
+  if (!Number.isFinite(+instant) || instant.toISOString().slice(0, 10) !== date || date < firstDateInKyiv()) return;
+  for (const [field, options] of Object.entries(menu)) {
+    const values = data[field];
+    if (!Array.isArray(values) || values.length > options.size ||
+        new Set(values).size !== values.length || values.some(v => !options.has(v))) return;
   }
-  if (typeof event === "string" && Object.hasOwn(menu, event) && count === 2) {
-    const choices = menu[event];
-    if (!Array.isArray(items) || items.length > choices.size ||
-        (!items.length && (event === "plan" || event === "activities")) ||
-        new Set(items).size !== items.length || items.some(item => !choices.has(item))) return;
-    const title = titles[event];
-    return title + "\n" + (items.map(id => "- " + choices.get(id)).join("\n") || "Ничего не выбрано");
-  }
+  if (!plan.length || (!plan.includes("food") && food.length) ||
+      plan.includes("activities") !== Boolean(activities.length)) return;
+  const labels = field => data[field].map(id => menu[field].get(id)).join(", ");
+  const lines = [
+    "💌 Вика подтвердила свидание!",
+    "",
+    "📅 " + date.split("-").reverse().join(".") + " в " + time + " (Киев)",
+    "♥ " + labels("plan")
+  ];
+  if (plan.includes("food")) lines.push("🍕 Еда — " + (labels("food") || "Пока не выбрала"));
+  if (plan.includes("activities")) lines.push("🎡 Чем займёмся — " + labels("activities"));
+  return lines.join("\n");
 }
 
 // Best-effort burst protection per warm instance, bounded even under IP churn.
@@ -63,6 +37,27 @@ function tooFrequent(ip) {
   if (limits.size >= 2048) limits.delete(limits.keys().next().value);
   limits.set(ip, { count: 1, end: now + 60000 });
   return false;
+}
+
+// Coalesce concurrent confirmations and retries handled by the same warm instance.
+const confirmations = new Map();
+const retention = 24 * 60 * 60 * 1000;
+
+async function deliver(token, chat, text) {
+  try {
+    const upstream = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, text }),
+      redirect: "error",
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!upstream.ok || (await upstream.json()).ok !== true) return false;
+    return true;
+  } catch {
+    // Telegram URLs contain the token. Never log or forward the transport error.
+    return false;
+  }
 }
 
 module.exports = async function telegram(req, res) {
@@ -91,18 +86,19 @@ module.exports = async function telegram(req, res) {
   if (!token || !chat) return reply(503);
   const ip = headers["x-real-ip"] || headers["x-forwarded-for"]?.split(",")[0] || "unknown";
   if (tooFrequent(ip)) return reply(429);
-  try {
-    const upstream = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text }),
-      redirect: "error",
-      signal: AbortSignal.timeout(6000)
-    });
-    if (!upstream.ok || (await upstream.json()).ok !== true) return reply(502);
-    return reply(200);
-  } catch {
-    // Telegram URLs contain the token. Never log or forward the transport error.
-    return reply(502);
+  const { id } = req.body;
+  const now = Date.now();
+  for (const [key, entry] of confirmations) {
+    if (entry.expires < now) confirmations.delete(key);
   }
+  let entry = confirmations.get(id);
+  if (entry && entry.text !== text) return reply(409);
+  if (!entry) {
+    if (confirmations.size >= 2048) confirmations.delete(confirmations.keys().next().value);
+    entry = { text, expires: now + retention, result: deliver(token, chat, text) };
+    confirmations.set(id, entry);
+  }
+  const ok = await entry.result;
+  if (!ok && confirmations.get(id) === entry) confirmations.delete(id);
+  return reply(ok ? 200 : 502);
 };

@@ -14,7 +14,7 @@
 - [Экспериментариум](https://unsplash.com/photos/a-colorful-brain-with-many-small-bumps-16IN3v0V12M) — @stbuccia (science.jpg)
 - [PinchukArtCentre](https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-painting-JNTSoyb_bbw) — @yessijes (pinchuk.jpg)
 - [Выставка в M17](https://unsplash.com/photos/red-blue-and-yellow-abstract-painting--MCrF6hnojU) — @jenestephaniuk (m17.jpg)
-- [Вкусно поесть](https://unsplash.com/photos/people-clinking-wine-glasses-at-dinner-DmO662qvWO8) — @davey_gravy (dinner.jpg)
+- Вкусно поесть — «Два капучино над пастой и пиццей», создано для приглашения (dinner.jpg)
 - [Попробовать что-то новое](https://unsplash.com/photos/landscape-photography-of-london-eye-DysyAMEVa78) — @maxvdo (explore.jpg)
 
 ## Меню
