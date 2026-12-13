@@ -1,55 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор еды</title>
-    <link rel="stylesheet" href="css/food.css" />
-  </head>
-  <body>
-    <div id="foodquestion">
-      <b>Какую еду мы будем кушать?</b>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какую еду мы будем кушать?</title>
+  <link rel="stylesheet" href="css/plans.css">
+</head>
+<body class="food">
+  <main>
+    <header>
+      <div class="heart" aria-hidden="true">♥</div>
+      <h1>Какую еду мы будем кушать?</h1>
+      <p>Отметь всё, что хочется попробовать.</p>
+    </header>
+    <div class="options">
+      <label class="option">
+        <img src="food/cheeseburger.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Бургеры"><span>Бургеры</span></span>
+      </label>
+      <label class="option">
+        <img src="food/hot-dog.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Горячие собачки"><span>Горячие собачки</span></span>
+      </label>
+      <label class="option">
+        <img src="food/bibimbap.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Корейская еда"><span>Корейская еда</span></span>
+      </label>
+      <label class="option">
+        <img src="food/spaghetti.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Паста"><span>Паста</span></span>
+      </label>
+      <label class="option">
+        <img src="food/neapolitan-pizza.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Пицца"><span>Пицца</span></span>
+      </label>
+      <label class="option">
+        <img src="food/greek-salad.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Салат"><span>Салат</span></span>
+      </label>
+      <label class="option">
+        <img src="food/grilled-steak.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Стейк"><span>Стейк</span></span>
+      </label>
+      <label class="option">
+        <img src="food/sushi-rolls.jpg" width="640" height="640" alt="">
+        <span class="name"><input type="checkbox" name="food" value="Суши"><span>Суши</span></span>
+      </label>
     </div>
-
-    <div class="food-selection">
-      <div class="food-item">
-        <img src="food/burgers.jpeg" alt="Burgers, fries and fried chicken" />
-        <label><input type="checkbox" name="food" value="Бургеры" /> Бургеры</label>
-      </div>
-      <div class="food-item">
-        <img src="food/dog.jpeg" alt="dog" />
-        <label><input type="checkbox" name="food" value="Горячие собачки" /> Горячие собачки</label>
-      </div>
-      <div class="food-item">
-        <img src="food/koreanfood.jpeg" alt="koreanfood" />
-        <label><input type="checkbox" name="food" value="Корейская еда" /> Корейская еда</label>
-      </div>
-      <div class="food-item">
-        <img src="food/pasta.jpeg" alt="pasta" />
-        <label><input type="checkbox" name="food" value="Паста" /> Паста </label>
-      </div>
-      <div class="food-item">
-        <img src="food/pizza.jpeg" alt="pizza" />
-        <label><input type="checkbox" name="food" value="Пицца" /> Пицца</label>
-      </div>
-      <div class="food-item">
-        <img src="food/salad.jpeg" alt="salad" />
-        <label><input type="checkbox" name="food" value="Салат" /> Салат</label>
-      </div>
-      <div class="food-item">
-        <img src="food/steak.jpeg" alt="steak" />
-        <label><input type="checkbox" name="food" value="Стейк" /> Стейк</label>
-      </div>
-      <div class="food-item">
-        <img src="food/sushi.jpeg" alt="sushi" />
-        <label><input type="checkbox" name="food" value="Суши" /> Суши</label>
-      </div>
-    </div>
-    
-    <button class="button" id="foodBtn" data-event="food" data-next="dessert.html">
-      Продолжаем UWU
-    </button>
-
-    <script src="/notify.js"></script>
-  </body>
+    <footer>
+      <button type="button" data-event="food" data-next="lastpage.html">Дальше<span id="count" aria-live="polite"></span> <span aria-hidden="true">→</span></button>
+    </footer>
+  </main>
+  <script src="notify.js"></script>
+</body>
 </html>

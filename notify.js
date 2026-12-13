@@ -20,8 +20,7 @@
       if (!items.includes("food")) return "activities.html";
       return items.includes("activities") ? "food.html?both=1" : "food.html";
     }
-    if (both && event === "food") return "dessert.html?both=1";
-    if (both && event === "dessert") return "activities.html";
+    if (both && event === "food") return "activities.html";
     return button.dataset.next;
   }
 

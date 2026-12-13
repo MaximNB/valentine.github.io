@@ -1,82 +1,168 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>До встречи!</title>
-    <link rel="stylesheet" href="css/flower.css" />
-
-    <!-- Дополнительные стили для сдвига и оформления -->
-    <style>
-      #thankyou {
-        text-align: center;
-        font-size: 2.2rem;
-        color: #d81b60; /* Красивый насыщенный цвет для текста */
-        margin-top: 40px;
-        position: relative;
-        z-index: 100; /* Текст всегда будет выше любых элементов */
-        font-family: sans-serif;
-      }
-
-      /* Опускаем цветы ниже */
-      .flower {
-        margin-top: 100px !important;
-        transform: translateY(60px); /* Сдвиг вазы и цветов вниз */
-      }
-    </style>
-  </head>
-  <body>
-    <div id="thankyou"><b>До встречи)</b></div>
-
-    <div class="flower">
-      <div class="f-wrapper">
-        <div class="flower__line"></div>
-        <div class="f">
-          <div class="flower__leaf flower__leaf--1"></div>
-          <div class="flower__leaf flower__leaf--2"></div>
-          <div class="flower__leaf flower__leaf--3"></div>
-          <div class="flower__leaf flower__leaf--4"></div>
-          <div class="flower__leaf flower__leaf--5"></div>
-          <div class="flower__leaf flower__leaf--6"></div>
-          <div class="flower__leaf flower__leaf--7"></div>
-          <div
-            class="flower__leaf flower__leaf--8 flower__fall-down--yellow"
-          ></div>
-        </div>
-      </div>
-
-      <div class="f-wrapper f-wrapper--2">
-        <div class="flower__line"></div>
-        <div class="f">
-          <div class="flower__leaf flower__leaf--1"></div>
-          <div class="flower__leaf flower__leaf--2"></div>
-          <div class="flower__leaf flower__leaf--3"></div>
-          <div class="flower__leaf flower__leaf--4"></div>
-          <div class="flower__leaf flower__leaf--5"></div>
-          <div class="flower__leaf flower__leaf--6"></div>
-          <div class="flower__leaf flower__leaf--7"></div>
-          <div
-            class="flower__leaf flower__leaf--8 flower__fall-down--pink"
-          ></div>
-        </div>
-      </div>
-
-      <div class="f-wrapper f-wrapper--3">
-        <div class="flower__line"></div>
-        <div class="f">
-          <div class="flower__leaf flower__leaf--1"></div>
-          <div class="flower__leaf flower__leaf--2"></div>
-          <div class="flower__leaf flower__leaf--3"></div>
-          <div class="flower__leaf flower__leaf--4"></div>
-          <div class="flower__leaf flower__leaf--5"></div>
-          <div class="flower__leaf flower__leaf--6"></div>
-          <div class="flower__leaf flower__leaf--7"></div>
-          <div
-            class="flower__leaf flower__leaf--8 flower__fall-down--purple"
-          ></div>
-        </div>
-      </div>
-      <div class="flower__glass"></div>
-    </div>
-  </body>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>До встречи!</title>
+  <link rel="stylesheet" href="css/flower.css">
+</head>
+<body>
+  <main>
+    <h1>До встречи)</h1>
+    <svg viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Розовые и фиолетовые цветы в стеклянной вазе с бантом">
+    <defs>
+      <linearGradient id="pink" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#ffcede"/>
+        <stop offset="0.3333333333333333" stop-color="#ff78b4"/>
+        <stop offset="0.6666666666666666" stop-color="#ff3489"/>
+        <stop offset="1" stop-color="#bb105e"/>
+      </linearGradient>
+      <linearGradient id="purple" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#efbaff"/>
+        <stop offset="0.3333333333333333" stop-color="#c067ff"/>
+        <stop offset="0.6666666666666666" stop-color="#932aff"/>
+        <stop offset="1" stop-color="#5810b9"/>
+      </linearGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#a7d699"/>
+        <stop offset="0.5" stop-color="#5ba683"/>
+        <stop offset="1" stop-color="#237c72"/>
+      </linearGradient>
+      <linearGradient id="ribbon" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#ff9abc"/>
+        <stop offset="0.5" stop-color="#ee5187"/>
+        <stop offset="1" stop-color="#ae2158"/>
+      </linearGradient>
+      <linearGradient id="glass">
+        <stop stop-color="#b591dc" stop-opacity=".65"/>
+        <stop offset=".2" stop-color="#fff" stop-opacity=".8"/>
+        <stop offset=".48" stop-color="#ffd7ec" stop-opacity=".45"/>
+        <stop offset=".79" stop-color="#ffbcd2" stop-opacity=".54"/>
+        <stop offset="1" stop-color="#a990ce" stop-opacity=".58"/>
+      </linearGradient>
+      <g id="leaf-shape">
+        <path fill="url(#leaf)" d="M0 0 Q-60 -19 -30 -109 Q22 -64 0 0"/>
+        <path fill="none" stroke="#e7efb4" stroke-width="2.5" opacity=".6" d="M0 0 Q-17 -40 -25 -84"/>
+      </g>
+      <g id="stamen"><path stroke="#ffbe48" stroke-width="2" d="M0 0L0 -23"/><circle cy="-23" r="3.5" fill="#ffe894"/></g>
+      <g id="pollen">
+        <circle r="22" fill="#982665"/>
+        <use href="#stamen" transform="rotate(0)"/>
+        <use href="#stamen" transform="rotate(22.5)"/>
+        <use href="#stamen" transform="rotate(45)"/>
+        <use href="#stamen" transform="rotate(67.5)"/>
+        <use href="#stamen" transform="rotate(90)"/>
+        <use href="#stamen" transform="rotate(112.5)"/>
+        <use href="#stamen" transform="rotate(135)"/>
+        <use href="#stamen" transform="rotate(157.5)"/>
+        <use href="#stamen" transform="rotate(180)"/>
+        <use href="#stamen" transform="rotate(202.5)"/>
+        <use href="#stamen" transform="rotate(225)"/>
+        <use href="#stamen" transform="rotate(247.5)"/>
+        <use href="#stamen" transform="rotate(270)"/>
+        <use href="#stamen" transform="rotate(292.5)"/>
+        <use href="#stamen" transform="rotate(315)"/>
+        <use href="#stamen" transform="rotate(337.5)"/>
+        <circle r="16" fill="#ffae31"/>
+        <path d="M-9 -5l5 -4 M1 -5l4 -2 M-6 5l3 -2 M5 4l3 -2" stroke="#fff1af" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g id="pink-petal">
+        <path d="M0 5 C-14 -13 -46 -48 -31 -76 Q-24 -90 -9 -88 Q0 -84 7 -90 Q29 -99 35 -77 C45 -44 14 -16 0 5" fill="url(#pink)" stroke="#fff" stroke-opacity=".28" stroke-width="1.3"/>
+        <path d="M-30 -73 Q-24 -90 -7 -84 M-5 -17 Q-20 -48 -16 -68 M1 -15 Q17 -47 18 -76 M3 -23 Q8 -45 3 -64" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".25"/>
+      </g>
+      <g id="pink-bloom">
+        <use href="#pink-petal" transform="rotate(0)"/>
+        <use href="#pink-petal" transform="rotate(45)"/>
+        <use href="#pink-petal" transform="rotate(90)"/>
+        <use href="#pink-petal" transform="rotate(135)"/>
+        <use href="#pink-petal" transform="rotate(180)"/>
+        <use href="#pink-petal" transform="rotate(225)"/>
+        <use href="#pink-petal" transform="rotate(270)"/>
+        <use href="#pink-petal" transform="rotate(315)"/>
+        <g transform="scale(.71) rotate(22.5)">
+        <use href="#pink-petal" transform="rotate(0)"/>
+        <use href="#pink-petal" transform="rotate(45)"/>
+        <use href="#pink-petal" transform="rotate(90)"/>
+        <use href="#pink-petal" transform="rotate(135)"/>
+        <use href="#pink-petal" transform="rotate(180)"/>
+        <use href="#pink-petal" transform="rotate(225)"/>
+        <use href="#pink-petal" transform="rotate(270)"/>
+        <use href="#pink-petal" transform="rotate(315)"/>
+        </g>
+        <use href="#pollen"/>
+      </g>
+      <g id="purple-petal">
+        <path d="M0 5 C-14 -13 -46 -48 -31 -76 Q-24 -90 -9 -88 Q0 -84 7 -90 Q29 -99 35 -77 C45 -44 14 -16 0 5" fill="url(#purple)" stroke="#fff" stroke-opacity=".28" stroke-width="1.3"/>
+        <path d="M-30 -73 Q-24 -90 -7 -84 M-5 -17 Q-20 -48 -16 -68 M1 -15 Q17 -47 18 -76 M3 -23 Q8 -45 3 -64" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".25"/>
+      </g>
+      <g id="purple-bloom">
+        <use href="#purple-petal" transform="rotate(0)"/>
+        <use href="#purple-petal" transform="rotate(45)"/>
+        <use href="#purple-petal" transform="rotate(90)"/>
+        <use href="#purple-petal" transform="rotate(135)"/>
+        <use href="#purple-petal" transform="rotate(180)"/>
+        <use href="#purple-petal" transform="rotate(225)"/>
+        <use href="#purple-petal" transform="rotate(270)"/>
+        <use href="#purple-petal" transform="rotate(315)"/>
+        <g transform="scale(.71) rotate(22.5)">
+        <use href="#purple-petal" transform="rotate(0)"/>
+        <use href="#purple-petal" transform="rotate(45)"/>
+        <use href="#purple-petal" transform="rotate(90)"/>
+        <use href="#purple-petal" transform="rotate(135)"/>
+        <use href="#purple-petal" transform="rotate(180)"/>
+        <use href="#purple-petal" transform="rotate(225)"/>
+        <use href="#purple-petal" transform="rotate(270)"/>
+        <use href="#purple-petal" transform="rotate(315)"/>
+        </g>
+        <use href="#pollen"/>
+      </g>
+      <path id="heart" fill="#ff779e" d="M0 12 C-33 -8 -7 -20 0 -8 C7 -20 33 -8 0 12"/>
+      <path id="spark" fill="#f3a737" d="M0 -14 Q1 0 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 0 0 -14"/>
+    </defs>
+    <ellipse cx="260" cy="525" rx="125" ry="12" fill="#bc7199" opacity=".16"/>
+    <g class="glints">
+      <use href="#heart" transform="translate(100 94) rotate(-18) scale(.88)"/>
+      <use href="#heart" transform="translate(428 111) rotate(19) scale(.6)"/>
+      <use href="#heart" transform="translate(383 360) rotate(20) scale(.67)"/>
+      <use href="#spark" x="149" y="54"/><use href="#spark" x="380" y="49"/>
+      <use href="#spark" x="65" y="302"/><use href="#spark" x="462" y="274"/>
+      <use href="#spark" x="153" y="387"/>
+    </g>
+    <g fill="none" stroke="#448e77" stroke-width="8" stroke-linecap="round">
+      <path d="M259 110 Q242 268 275 507"/>
+      <path d="M138 220 Q235 295 287 506"/>
+      <path d="M383 200 Q286 294 231 506"/>
+    </g>
+    <use href="#leaf-shape" transform="translate(228 333) rotate(-59) scale(1.15)"/>
+    <use href="#leaf-shape" transform="translate(297 330) rotate(79) scale(1.15)"/>
+    <use href="#leaf-shape" transform="translate(258 298) rotate(31)"/>
+    <use href="#leaf-shape" transform="translate(253 290) rotate(-16)"/>
+    <use href="#leaf-shape" transform="translate(206 187) rotate(-14)"/>
+    <use href="#leaf-shape" transform="translate(312 171) rotate(42)"/>
+    <g transform="translate(253 117) rotate(-9) scale(1.1)">
+      <g class="bloom"><use href="#pink-bloom"/></g>
+    </g>
+    <g transform="translate(139 214) rotate(-20) scale(.91)">
+      <g class="bloom left"><use href="#purple-bloom"/></g>
+    </g>
+    <g transform="translate(380 197) rotate(12) scale(.96)">
+      <g class="bloom right"><use href="#purple-bloom"/></g>
+    </g>
+    <g transform="translate(261 231) rotate(18) scale(.76)">
+      <g class="bloom front"><use href="#pink-bloom"/></g>
+    </g>
+    <path d="M190 336 C226 390 157 414 181 491 Q191 537 260 527 Q330 537 339 491 C363 414 294 390 330 336Z" fill="url(#glass)" stroke="#cf9ebf" stroke-width="3"/>
+    <path d="M190 423 Q260 436 330 423 C369 498 314 528 260 522 C206 528 151 498 190 423" fill="#bc9de4" opacity=".38"/>
+    <path d="M200 437 Q181 491 226 506 M194 337 H326" stroke="#fff" stroke-linecap="round" stroke-width="9" fill="none" opacity=".87"/>
+    <rect x="186" y="330" width="148" height="15" rx="7" fill="url(#glass)" stroke="#d4a4c3" stroke-width="2"/>
+    <g fill="url(#ribbon)" stroke="#c83269" stroke-width="1.5">
+      <path d="M205 361 Q260 369 315 361 L315 377 Q260 386 205 377Z"/>
+      <path d="M255 372 Q231 404 219 447 L234 439 241 449 Q243 412 268 372Z"/>
+      <path d="M259 374 Q275 420 303 433 L299 420 313 418 Q282 405 269 372Z"/>
+      <path d="M260 372 C170 294 180 428 260 377 C340 428 350 294 260 372Z"/>
+      <rect x="249" y="361" width="22" height="26" rx="8"/>
+    </g>
+    </svg>
+  </main>
+</body>
 </html>

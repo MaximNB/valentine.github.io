@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/dessert.html", "destination": "/plan.html", "permanent": false },
+    { "source": "/dessert", "destination": "/plan.html", "permanent": false }
+  ]
+}
